@@ -4,7 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Consent test pages</title>
-<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="e59c1bc6-f040-43f8-a11a-ebf48f7c1bc0" data-blockingmode="auto" type="text/javascript"></script>
+<!-- Google consent mode default, before any tag and both CMPs (Cookiebot leaves scripts marked "ignore" alone) -->
+<script data-cookieconsent="ignore">
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+  functionality_storage: 'denied', personalization_storage: 'denied', security_storage: 'granted', wait_for_update: 500
+});
+gtag('set', 'ads_data_redaction', true);
+</script>
+<!-- Cookiebot stays for its domain validation and scans. Its Google consent mode is off on this page, so only Usercentrics sends the update. -->
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="e59c1bc6-f040-43f8-a11a-ebf48f7c1bc0" data-blockingmode="auto" data-consentmode="disabled" type="text/javascript"></script>
+<!-- Usercentrics CMP drives Google consent mode on this page (for the Usercentrics Consent Mode Check) -->
+<script id="usercentrics-cmp" src="https://web.cmp.usercentrics.eu/ui/loader.js" data-settings-id="xC-jAQcV4UDX8C" data-cookieconsent="ignore" async></script>
+<!-- Google tag (GA4), advanced consent mode -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RDFMH158CR" data-cookieconsent="ignore"></script>
+<script data-cookieconsent="ignore">gtag('js', new Date()); gtag('config', 'G-RDFMH158CR');</script>
 <style>
 body{margin:0;font-family:Roboto,Arial,sans-serif;background:#F8F9FB;color:#000}
 main{max-width:760px;margin:0 auto;padding:48px 16px}
